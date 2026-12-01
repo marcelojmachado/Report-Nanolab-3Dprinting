@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.8.2)  1 DEC 2026 11:22
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.8.2)  1 DEC 2026 11:45
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -720,7 +720,7 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 
 
 {/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc} <./figures/vu_logo_burgundy.png>]
-<figures/fig2_resolution_test_layout.pdf, id=109, 251.18242pt x 247.13127pt>
+<figures/fig2_resolution_test_layout.pdf, id=108, 251.18242pt x 247.13127pt>
 File: figures/fig2_resolution_test_layout.pdf Graphic file (type pdf)
 <use figures/fig2_resolution_test_layout.pdf>
 Package pdftex.def Info: figures/fig2_resolution_test_layout.pdf  used on input line 120.
@@ -730,25 +730,23 @@ PGFPlots: reading {data/working_curve_corrected.csv}
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
+[2 <./figures/fig2_resolution_test_layout.pdf>]
 PGFPlots: reading {data/working_curve_fit.csv}
 
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-[2 <./figures/fig2_resolution_test_layout.pdf>]
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<figures/TM-1000_7182(x40).jpg, id=149, 670.33043pt x 544.64348pt>
+<figures/TM-1000_7182(x40).jpg, id=148, 670.33043pt x 544.64348pt>
 File: figures/TM-1000_7182(x40).jpg Graphic file (type jpg)
 <use figures/TM-1000_7182(x40).jpg>
 Package pdftex.def Info: figures/TM-1000_7182(x40).jpg  used on input line 235.
 (pdftex.def)             Requested size: 231.21623pt x 187.86064pt.
-<figures/TM-1000_7176(x500)_edited.jpg, id=150, 1284.8pt x 1043.9pt>
+<figures/TM-1000_7176(x500)_edited.jpg, id=149, 1284.8pt x 1043.9pt>
 File: figures/TM-1000_7176(x500)_edited.jpg Graphic file (type jpg)
 <use figures/TM-1000_7176(x500)_edited.jpg>
 Package pdftex.def Info: figures/TM-1000_7176(x500)_edited.jpg  used on input line 236.
 (pdftex.def)             Requested size: 231.21623pt x 187.86203pt.
-<figures/TM-1000_7179(x40)_edited.jpg, id=151, 1284.8pt x 1043.9pt>
+<figures/TM-1000_7179(x40)_edited.jpg, id=150, 1284.8pt x 1043.9pt>
 File: figures/TM-1000_7179(x40)_edited.jpg Graphic file (type jpg)
 <use figures/TM-1000_7179(x40)_edited.jpg>
 Package pdftex.def Info: figures/TM-1000_7179(x40)_edited.jpg  used on input line 237.
@@ -756,27 +754,26 @@ Package pdftex.def Info: figures/TM-1000_7179(x40)_edited.jpg  used on input lin
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
 [3]
-<figures/TM-1000_7180(x40).jpg, id=165, 670.33043pt x 544.64348pt>
+<figures/TM-1000_7180(x40).jpg, id=164, 670.33043pt x 544.64348pt>
 File: figures/TM-1000_7180(x40).jpg Graphic file (type jpg)
 <use figures/TM-1000_7180(x40).jpg>
 Package pdftex.def Info: figures/TM-1000_7180(x40).jpg  used on input line 276.
 (pdftex.def)             Requested size: 236.13676pt x 191.85803pt.
-<figures/bowser.jpeg, id=167, 1705.37125pt x 1509.64pt>
+<figures/bowser.jpeg, id=166, 1705.37125pt x 1509.64pt>
 File: figures/bowser.jpeg Graphic file (type jpg)
 <use figures/bowser.jpeg>
 Package pdftex.def Info: figures/bowser.jpeg  used on input line 287.
 (pdftex.def)             Requested size: 231.21623pt x 204.66794pt.
-<figures/hubble_telescope.jpeg, id=168, 1964.33875pt x 2094.82625pt>
+<figures/hubble_telescope.jpeg, id=167, 1964.33875pt x 2094.82625pt>
 File: figures/hubble_telescope.jpeg Graphic file (type jpg)
 <use figures/hubble_telescope.jpeg>
 Package pdftex.def Info: figures/hubble_telescope.jpeg  used on input line 288.
 (pdftex.def)             Requested size: 231.21623pt x 246.57364pt.
-
-
-LaTeX Warning: `!h' float specifier changed to `!ht'.
-
-[4 <./figures/TM-1000_7182(x40).jpg> <./figures/TM-1000_7176(x500)_edited.jpg> <./figures/TM-1000_7179(x40)_edited.jpg> <./figures/TM-1000_7180(x40).jpg>] (./main.bbl
+ [4 <./figures/TM-1000_7182(x40).jpg> <./figures/TM-1000_7176(x500)_edited.jpg> <./figures/TM-1000_7179(x40)_edited.jpg> <./figures/TM-1000_7180(x40).jpg>] (./main.bbl
 Underfull \hbox (badness 1990) in paragraph at lines 15--18
 []\T1/lmr/m/n/10 (+20) Hua Gong, Michael Beauchamp, Steven Perry,
  []
@@ -790,15 +787,15 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 5915A2CB894FEEEF1A7DB946A7C1FFC1;2485.
  ) 
 Here is how much of TeX's memory you used:
- 33657 strings out of 467525
- 781256 string characters out of 5418983
- 1383479 words of memory out of 5000000
+ 33653 strings out of 467525
+ 781218 string characters out of 5418983
+ 1378461 words of memory out of 5000000
  61855 multiletter control sequences out of 15000+600000
- 691054 words of font info for 149 fonts, out of 8000000 for 9000
+ 690888 words of font info for 147 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 99i,19n,108p,1453b,2262s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 99i,19n,108p,1687b,2262s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmri10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy9.pfb>
-Output written on main.pdf (5 pages, 1305294 bytes).
+Output written on main.pdf (5 pages, 1306237 bytes).
 PDF statistics:
  275 PDF objects out of 1000 (max. 8388607)
  215 compressed objects within 3 object streams
