@@ -72,9 +72,8 @@ Copy the image to the \texttt{figures/} directory.}}}}
 }]
 \thispagestyle{plain} % Avoid repeating the university name above the first-page logo.
 \section{Introduction}
-Vat photopolymerization builds 3D objects by selectively curing photosensitive resin. In digital light processing (DLP) stereolithography, a digital micromirror device projects an entire layer pattern at once, unlike laser scanning stereolithography \cite{bagheri2019photopolymerization}. The reproduction of small structures depends on the projected pixel grid, the optical imaging system, resin absorption, exposure conditions and development of the printed structures \cite{gong2015optical,gong2017custom}.
+Vat photopolymerization builds 3D objects by selectively curing photosensitive resin. In digital light processing (DLP) stereolithography, a digital micromirror device projects an entire layer pattern at once, unlike laser scanning stereolithography \cite{vilnius2020mnft3,bagheri2019photopolymerization}. The reproduction of small structures depends on the projected pixel grid, imaging optics, resin absorption, exposure conditions and cleaning of printed structures \cite{vilnius2020mnft3,gong2015optical}.
 
-%Sobre essas referencias adicionais, veja se é realmente necessario adicionalas, veja se a referencia do guia do laboratorio nao é o suficiente e se precisar adicione as referencias que ja estariam no guia do laboratorio. Caso contrario, caso seja necessario, pode sim continuar usando as referencias que adicionou.
 
 The objectives of this experiment, following the Vilnius University MNFT-3 laboratory assignment \cite{vilnius2020mnft3}, were to (i) assess the fidelity of periodic XY features, (ii) establish the relationship between curing depth and exposure time in the Z direction, and (iii) estimate exposure times necessary to produce selected curing depths. These measurements provide a practical basis for evaluating the printing conditions.
 
@@ -83,7 +82,7 @@ The objectives of this experiment, following the Vilnius University MNFT-3 labor
 In both techniques, a CAD model is divided into layers that are selectively cured in a photosensitive resin. In laser stereolithography, a focused laser spot scans the cross-section of each layer. In DLP, a digital micromirror device (DMD) directs light towards or away from the resin to form the projected layer pattern. Simultaneous exposure of the whole layer can reduce printing time compared with scanning. However, the projected pixel size and the imaging optics limit the lateral resolution of DLP, while the focused spot size is an important limit in laser stereolithography \cite{vilnius2020mnft3}.
 
 \subsection{XY feature fidelity}
-The nominal DLP projected pixel size does not alone determine the minimum printable feature size, because the effective optical intensity distribution and the photopolymerization threshold influence the cured edges. The laboratory guide \cite{vilnius2020mnft3} distinguishes features that preserve the intended geometry, remain identificable but distorted, or are not resolved.
+The nominal DLP projected pixel size does not alone determine the minimum printable feature size, because the effective optical intensity distribution and the photopolymerization threshold influence the cured edges. The laboratory guide \cite{vilnius2020mnft3} distinguishes features that preserve the intended geometry, remain identifiable but distorted, or are not resolved.
 
 \subsection{Light penetration and working curve}
 With the Beer--Lambert law, the irradiance decreases with depth $z$ inside the resin:
@@ -91,7 +90,7 @@ With the Beer--Lambert law, the irradiance decreases with depth $z$ inside the r
 I(z)=I_0 e^{-\alpha z}=I_0e^{-z/h_a}, \qquad h_a=\alpha^{-1}.
 \label{eq:beer}
 \end{equation} 
-Here, $\alpha$ is the absorption coefficient and $h_a$ is the depth at which the irradiance decreases to $I_0/e$. Following the laboratory guide, the energy dose at depth $z$ is $D(z,t_p)=t_p I(z)$ for constant irradiation. Curing requires a critical energy dose $D_c$. At the curing boundary $z_p$, $D(z_p,t_p)=D_c$. This gives the Jacobs working curve \cite{vilnius2020mnft3,jacobs1992fundamentals}, %Faltou dizer o que é t_p.
+Here, $\alpha$ is the absorption coefficient and $h_a$ is the depth at which the irradiance decreases to $I_0/e$. Following the laboratory guide, the energy dose at depth $z$ is $D(z,t_p)=t_p I(z)$ for constant irradiation, where $t_p$ is the duration of one exposure. Curing requires a critical energy dose $D_c$. At the curing boundary $z_p$, $D(z_p,t_p)=D_c$. This gives the Jacobs working curve \cite{vilnius2020mnft3,jacobs1992fundamentals}:
 \begin{equation}
 z_p=h_a\ln\left(\frac{I_0t_p}{D_c}\right)
 =h_a\ln\left(\frac{t_p}{T_c}\right), \qquad T_c=\frac{D_c}{I_0}.
@@ -114,7 +113,7 @@ These relationships provide an estimate of the curing threshold and do not alone
 
 \section{Experimental Methods}
 \subsection{Printed structures}
-The used STL model file has overall dimensions of $10\times10\times1.5$~mm and contains bars and square features with different lateral dimensions (Figure~\ref{fig:stl}). After printing, the sample was cleaned in a bath of isopropyl alcohol to remove uncured resin. The printer model, resin type, illumination wavelength, projected pixel size, layer thickness and printing exposure settings used to print this model were not recorded.
+The original STL model has nominal dimensions of $10\times10\times1.5$~mm and contains bars and square features with different lateral dimensions (Fig.~\ref{fig:stl}). Only one resolution-test plate was printed. Neither its final dimensions nor any scaling applied in the printer software were recorded, so nominal CAD dimensions cannot be assumed to equal the printed dimensions. The sample was cleaned in an isopropyl-alcohol bath to remove uncured resin. The printer model, resin type, illumination wavelength, projected pixel size, layer thickness and exposure settings were not recorded.
 
 \begin{figure}[h!]
 \centering
@@ -128,8 +127,8 @@ Following the procedure described in the MNFT-3 guide \cite{vilnius2020mnft3}, a
 \begin{equation}
 z_p = d_{\mathrm{total}}-d_{\mathrm{glass}}.
 \label{eq:glass}
-\end{equation} %acho desnecessario mostrar uma equacao ajustada para o caso da conversao de micrometros de centimetros. APenas mostre que foi feita a subtracao da espessura do vidro dos dados.
-The thickness values were recorded in steps of 50~$\mu$m. The measurement at 1~s gave no detectable (by the manual caliper) cured resin height and was excluded from the fit.
+\end{equation}
+The thickness values were recorded in 50-$\mu$m increments, and the smallest positive cured depth registered was 50~$\mu$m. At 1~s the manual caliper detected no cured thickness; this point was excluded from the positive-depth fit.
 
 \subsection{SEM imaging}
 Printed samples were imaged using a Hitachi TM-1000 scanning electron microscope. Image calibration from the paired metadata (given by the microscope software) was used for preliminary feature measurements: 0.36719~$\mu$m/pixel at 500$\times$ and 4.58984~$\mu$m/pixel at 40$\times$. The nominal dimensions used for comparison are estimated based on the dimensions given by the STL model.
@@ -166,12 +165,7 @@ table[col sep=comma,x=exposure_s,y=resin_height_um]
 \end{figure}
 
 \subsection{Linearized working curve}
-Fitting the 19 values with positive curing depth against the linearized relation $\ln(t_p/1\,\mathrm{s})$ gives (in $\mu\mathrm{m}$)
-\begin{equation}
-z_p = 146.1\ln(t_p/1\,\mathrm{s})-81.42.
-\label{eq:fit}
-\end{equation} %de novo, nao precisa escrever uma funcao somente para justificar a transfomarcao em micrometros, a unica coisa importante é ter as grandezas nas unidades corretas.
-The fit gives $h_a=(146.1\pm 7.3)~\mu$m and $T_c=(1.75\pm 0.17)$~s, with $R^2=0.9592$. The uncertainty in $h_a$ is the standard error of the slope. The uncertainty in $T_c$ was obtained by propagating the fit uncertainties, including the covariance between the slope and intercept. Figure~\ref{fig:linearcuring} shows the fit of the linearized relation points. These statistical uncertainties do not include the uncertainty from the caliper or the time counter of the printer, neither is related with the sample compression or incomplete removal of uncured resin.
+Fitting the 19 positive curing depths to Eq.~\eqref{eq:linear}, with the depth expressed in $\mu$m and exposure time in seconds, gives the following parameters. The fit gives $h_a=(146.1\pm 7.3)~\mu$m and $T_c=(1.75\pm 0.17)$~s, with $R^2=0.9592$. The uncertainty in $h_a$ is the standard error of the slope. The uncertainty in $T_c$ was obtained by propagating the fit uncertainties, including the covariance between the slope and intercept. Figure~\ref{fig:linearcuring} shows the fit of the linearized relation points. These statistical uncertainties do not include the uncertainty from the caliper or the time counter of the printer, neither is related with the sample compression or incomplete removal of uncured resin.
 
 % FIGURE 2 — linearized plot. CSV generated by the Python analysis script.
 \begin{figure}[h]
@@ -201,9 +195,8 @@ table[col sep=comma,x=ln_t_s,y=z_um]
 \label{fig:linearcuring}
 \end{figure}
 
-%eu retirei o grafico do residuals pois achei irrelevante para a relatorio.
 
-As requested by the laboratory assignment \cite{vilnius2020mnft3}, Table~\ref{tab:times} reports the exposure times calculated using Eq.~\eqref{eq:prediction}. These are estimates of the exposure times required for the desired curing depths, not independently verified optimal printing settings. The predicted depth of 25~$\mu$m is below the smallest positive measured thickness of 50~$\mu$m. The working curve characterizes the achievable curing depth, which is relevant to axial resolution \cite{vilnius2020mnft3}, but the actual minimum printable layer thickness was not measured.
+As requested by the laboratory assignment \cite{vilnius2020mnft3}, Table~\ref{tab:times} reports the exposure times calculated using Eq.~\eqref{eq:prediction}. These are estimates of the exposure times required for the desired curing depths, not independently verified optimal printing settings. The predicted depth of 25~$\mu$m is below the smallest positive measured thickness of 50~$\mu$m. The working curve characterizes exposure-dependent curing depth, which is relevant to axial resolution \cite{vilnius2020mnft3}. The 50-$\mu$m reading was the smallest positive thickness discerned with the manual caliper, not a demonstrated minimum reliable printing layer height.
 
 \begin{table}[h]
 \centering
