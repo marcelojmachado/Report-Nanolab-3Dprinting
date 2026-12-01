@@ -66,7 +66,7 @@ Copy the image to the \texttt{figures/} directory.}}}}
 }
 \vspace{3mm}
 \noindent\textbf{Abstract.}\enspace
-{\small The spatial resolution of digital light processing (DLP) printing was characterized using scanning electron microscopy (SEM) and exposure-dependent curing-depth measurements. Twenty exposures (1--30~s) were corrected for a 250-$\mu$m glass substrate. Fitting the positive curing depths yielded an effective penetration depth of $(146.1\pm7.3)$~$\mu$m and a critical exposure time of $(1.75\pm0.17)$~s (fit-derived uncertainties). The smallest positive thickness registered by the manual caliper was 50~$\mu$m. Two rounded pillars had projected lateral spans of 70.9--85.6~$\mu$m, and the smallest annotated gap between ridges measured 86.6~$\mu$m. No 50-$\mu$m gap was verified. The scale used to print the CAD model was not recorded, preventing an unambiguous nominal-to-printed size comparison.\par}
+{\small The spatial resolution of digital light processing (DLP) printing was characterized using scanning electron microscopy (SEM) and measurements of curing depth as a function of exposure time. Twenty exposures (1--30~s) were corrected for a 250-$\mu$m glass substrate. Fitting the positive curing depths yielded an effective penetration depth of $(146.1\pm7.3)$~$\mu$m and a critical exposure time of $(1.75\pm0.17)$~s (fit-derived uncertainties). The smallest positive thickness registered by the manual caliper was 50~$\mu$m. The two nominal 50~$\mu$m pillars were identifiable after printing, with projected lateral spans of 70.9 to 85.6~$\mu$m, while the smallest annotated gap between ridges measured 86.6~$\mu$m. No 50-$\mu$m gap was verified. The dimensions selected in the printer software were not recorded, so the cause of the increased pillar dimensions cannot be identified from SEM images alone.\par}
 \vspace{4mm}
 \end{minipage}
 }]
@@ -113,7 +113,7 @@ These relationships provide an estimate of the curing threshold and do not alone
 
 \section{Experimental Methods}
 \subsection{Printed structures}
-The original STL model has nominal dimensions of $10\times10\times1.5$~mm and contains bars and square features with different lateral dimensions (Fig.~\ref{fig:stl}). Only one resolution-test plate was printed. Neither its final dimensions nor any scaling applied in the printer software were recorded, so nominal CAD dimensions cannot be assumed to equal the printed dimensions. The sample was cleaned in an isopropyl-alcohol bath to remove uncured resin. The printer model, resin type, illumination wavelength, projected pixel size, layer thickness and exposure settings were not recorded.
+The original STL model has nominal dimensions of $10\times10\times1.5$~mm and contains bars and square features with different lateral dimensions (Fig.~\ref{fig:stl}). Only one resolution test plate was printed. The two smallest measured pillars correspond to the 50~$\mu$m square features in the original CAD model. The final dimensions set in the printer software were not recorded, so these original values cannot be treated as verified dimensions at fabrication. The sample was cleaned in an isopropyl-alcohol bath to remove uncured resin. The printer model, resin type, illumination wavelength, projected pixel size, layer thickness and exposure settings were not recorded.
 
 \begin{figure}[h!]
 \centering
@@ -239,15 +239,15 @@ Target cured thickness ($\mu$m) & Exposure time (s)\\
 \label{fig:semxy}
 \end{figure}
 
-Figure~\ref{fig:semxy}(a) shows an overview of the small square structures at 40$\times$, while Fig.~\ref{fig:semxy}(b) shows two small pillars at 500$\times$. Their originally square footprints became rounded. Measurements of the projected XY footprints gave horizontal and vertical spans of 85.558 and 72.410~$\mu$m for P1 (left), and 83.365 and 70.933~$\mu$m for P2 (right). The vertical span refers to the vertical image-plane direction, \emph{not} the physical pillar height along the printing Z axis. The unequal lateral spans demonstrate a loss of square-shape fidelity.
+Figure~\ref{fig:semxy}(a) shows an overview of the small square structures at 40$\times$, while Fig.~\ref{fig:semxy}(b) shows two small pillars at 500$\times$. These are the two smallest pillars, corresponding to the 50~$\mu$m squares in the original STL. Their originally square footprints became rounded. Measurements of the projected XY footprints gave horizontal and vertical spans of 85.558 and 72.410~$\mu$m for P1 (left), and 83.365 and 70.933~$\mu$m for P2 (right). The vertical span refers to the vertical image-plane direction, \emph{not} the physical pillar height along the printing Z axis. The unequal lateral spans demonstrate a loss of square-shape fidelity.
 
 Figure~\ref{fig:semxy}(c) shows annotated ridges and gaps at 40$\times$. The two measured ridge widths were 505.7 and 405.5~$\mu$m, and the annotated gaps were 309.8, 173.1, 86.6 and 291.6~$\mu$m. The smallest \emph{annotated} gap in this image is therefore 86.6~$\mu$m; a 50-$\mu$m gap was not confirmed. The low magnification and blurred edges limit the precision of the gap measurements. Table~\ref{tab:sem} summarizes the revised readings.
 
-The two smallest pillars may correspond to the nominal 50-$\mu$m square elements in the STL. If this correspondence is correct and no rescaling was applied in the printer, the larger observed spans suggest broadening and rounding. The larger-than-expected ridge widths are also consistent with broadening. However, the printer-side scale factor was not recorded; therefore, the CAD correspondence and percentage dimensional errors remain unconfirmed.
+The two smallest pillars correspond to the 50~$\mu$m elements in the original STL. Their measured horizontal and vertical dimensions are larger than 50~$\mu$m, while the intended square shape is not preserved. This suggests spreading of the cured regions and a loss of geometric fidelity. The widths of the ridges also appear larger than their nominal CAD dimensions. Nevertheless, because the dimensions selected in the printer software were not recorded, it is not possible to separate the effects of any resizing from those of the photopolymerization process or to assign reliable percentage printing errors.
 
 \begin{table}[h]
 \centering
-\caption{Revised dimensions read from the student-annotated SEM images. Pillar measurements are lateral spans in the image plane; nominal CAD correspondence is uncertain.}
+\caption{Revised dimensions read from the student-annotated SEM images. P1 and P2 correspond to the nominal 50~$\mu$m CAD pillars. The reported horizontal and vertical spans are dimensions in the SEM image plane.}
 \label{tab:sem}
 \small
 \begin{tabular}{@{}llr@{}}
@@ -269,7 +269,7 @@ Gap G4 & Spacing & 291.6\\
 \end{tabular}
 \end{table}
 
-The smallest identified lateral span of a distinguishable pillar is about 70.9~$\mu$m. The rounded pillars are distinguishable but do not preserve the intended square shape; a gap of 50~$\mu$m could not be verified. These observations do not establish a unique XY resolution limit without the actual printing scale and a complete CAD-to-SEM assignment.
+The smallest identified lateral span of these nominal 50~$\mu$m pillars is about 70.9~$\mu$m. Both pillars remain distinguishable but do not preserve their square shape. A 50~$\mu$m gap could not be verified. The actual printing scale remains unknown, so these measurements characterize the printed features but do not establish an independent XY resolution limit for the printer.
 
 \begin{figure}[h!]
 \centering
@@ -295,7 +295,7 @@ Two additional objects were printed to observe how the printer reproduces more c
 The second object was a model of the Hubble Space Telescope. Unlike the Bowser model, the telescope was successfully printed (Fig.~\ref{fig:printedobjects}(b)). These two examples show that the quality of the printed object depends on its geometry as well as the printing conditions.
 
 \section{Conclusions}
-Curing depth generally increased with exposure time and was described reasonably well by the Jacobs model. The fit gave an effective penetration depth of $(146.1\pm7.3)$~$\mu$m and a critical exposure time of $(1.75\pm0.17)$~s, with statistical fit uncertainties. The smallest \emph{measured positive cured thickness} was 50~$\mu$m with the manual caliper; this does not independently establish the minimum reliably printable layer thickness. Exposure times were estimated for target cured depths of 25--150~$\mu$m. SEM images showed two rounded pillars with projected lateral spans of 70.9--85.6~$\mu$m and annotated ridge gaps no smaller than 86.6~$\mu$m. A 50-$\mu$m gap was not confirmed. The likely broadening of some features relative to the nominal CAD design remains a hypothesis because the applied print scale was not recorded. A rectangular slot was reproduced only as an irregular trace. The Hubble Space Telescope model printed successfully, whereas the Bowser model was incomplete.
+Curing depth generally increased with exposure time and was described reasonably well by the Jacobs model. The fit gave an effective penetration depth of $(146.1\pm7.3)$~$\mu$m and a critical exposure time of $(1.75\pm0.17)$~s, with statistical fit uncertainties. The smallest \emph{measured positive cured thickness} was 50~$\mu$m with the manual caliper; this does not independently establish the minimum reliably printable layer thickness. Exposure times were estimated for target cured depths of 25--150~$\mu$m. SEM images showed two rounded pillars with projected lateral spans of 70.9--85.6~$\mu$m and annotated ridge gaps no smaller than 86.6~$\mu$m. A 50-$\mu$m gap was not confirmed. The two pillars belonging to the nominal 50~$\mu$m CAD group were printed larger and with rounded outlines. Their apparent enlargement cannot be assigned exclusively to curing because the printing scale was not recorded. A rectangular slot was reproduced only as an irregular trace. The Hubble Space Telescope model printed successfully, whereas the Bowser model was incomplete.
 
 \bibliographystyle{unsrt}
 \bibliography{references}
