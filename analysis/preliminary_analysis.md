@@ -25,7 +25,7 @@ The 2026-12-01 image revisions supersede the earlier automatic boundary estimate
 
 - `TM-1000_7176(x500)_edited.jpg`: P1 projected XY dimensions = **85.558 µm horizontally** and **72.410 µm vertically**; P2 = **83.365 µm horizontally** and **70.933 µm vertically**. Vertical here is in the image plane, **not** the physical Z height of the pillars. The CAD squares have become rounded in the printed images.
 - `TM-1000_7179(x40)_edited.jpg`: two annotated ridge widths are **505.7** and **405.5 µm**. Four annotated gap distances are **309.8**, **173.1**, **86.6**, and **291.6 µm**. The minimum annotated gap is 86.6 µm; **a 50-µm gap was not confirmed**.
-- The nominal **50-µm square** is a plausible design assignment for the two smallest identified pillars; an expansion of the print is possible. **The actual printer-side rescaling factor was not recorded.** Do not compute percentage errors or treat that tentative nominal assignment as a fact.
+- Both measured pillars **P1 and P2 are confirmed to correspond to the nominal 50 µm square features in the original STL**. Their lateral image measurements exceed 50 µm and their outlines are rounded. However, the exact dimensions chosen in the printer software were not recorded. It is therefore not possible to attribute the observed enlargement to the curing process alone or to give definitive percentage errors.
 - The smallest positive cured thickness recorded by the manual caliper is **50 µm**. This is a measurement limit in the present record, not a proven minimum reliably printable layer height.
 
 The revised machine-readable measurements appear in `data/SEM_measurements_preliminary.csv`.
@@ -36,4 +36,4 @@ Hitachi TM-1000 image metadata include magnifications ×40 and ×500 for these m
 
 ## Outstanding limitations
 
-The actual printing scale, printer model, resin, illumination details and exposure settings are unrecorded. A full CAD-feature-to-SEM feature mapping is needed to establish a justified XY resolution threshold. Numerical values from SEM image axes alone are not physical pillar Z-heights.
+The actual printing scale, printer model, resin, illumination details and exposure settings are unrecorded. The remaining bars and gaps still require a complete CAD correspondence and confirmation of the actual printing scale to establish a defensible XY resolution threshold. Numerical values from SEM image axes alone are not physical pillar Z-heights.
