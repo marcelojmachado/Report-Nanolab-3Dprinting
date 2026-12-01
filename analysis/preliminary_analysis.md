@@ -19,16 +19,26 @@ Exploratory ordinary-least-squares fit of z[µm] vs ln(t[s]) using 19 positive-h
 
 The uploaded `resolution_test_XY.stl` is dimensioned 10 × 10 × 1.5 in its coordinate units (assumed mm, as is customary for the assignment). Direct inspection of the STL mesh at z = 1.4 mm confirms square elements with lateral dimensions 0.050, 0.075, 0.100, 0.150, 0.200, 0.300 and 0.400 mm (four instances at each size). The 2-mm-long ridges have the same seven nominal widths (three instances per size). These are nominal CAD dimensions, not necessarily the fabrication settings.
 
-## Revised SEM measurements (student annotations)
+## Confirmed XY feature identification from the laboratory SEM review
 
-The 2026-12-01 image revisions supersede the earlier automatic boundary estimates in this analysis.
+The STL was printed at its original dimensions with no scale adjustment. The students provided the original file and the laboratory supervisor operated the printer. The smallest identifiable pillars in the printed specimen belonged to the **100 µm nominal** square group. The 50 and 75 µm pillars could not be identified. These groups were not measured and must not be claimed as successfully resolved.
 
-- `TM-1000_7176(x500)_edited.jpg`: P1 projected XY dimensions = **85.558 µm horizontally** and **72.410 µm vertically**; P2 = **83.365 µm horizontally** and **70.933 µm vertically**. Vertical here is in the image plane, **not** the physical Z height of the pillars. The CAD squares have become rounded in the printed images.
-- `TM-1000_7179(x40)_edited.jpg`: two annotated ridge widths are **505.7** and **405.5 µm**. Four annotated gap distances are **309.8**, **173.1**, **86.6**, and **291.6 µm**. The minimum annotated gap is 86.6 µm; **a 50-µm gap was not confirmed**.
-- Both measured pillars **P1 and P2 are confirmed to correspond to the nominal 50 µm square features in the original STL**. Their lateral image measurements exceed 50 µm and their outlines are rounded. The two students delivered the original STL to the laboratory supervisor, who operated the printer. Neither student noticed or recorded any adjustment in printing scale, but the settings chosen by the supervisor were not documented. Relative to the nominal 50 µm STL features, P1 is +71.1% horizontally and +44.8% vertically, and P2 is +66.7% horizontally and +41.9% vertically. These values are deviations relative to the original CAD, not verified printer dimensional errors. If the ridge measured at 505.7 µm corresponds to the largest nominal 400 µm ridge, the apparent increase would be 26.4%. The different apparent increases do not support assuming a single uniform scale factor. A change in the software scaling, curing spread, and edge identification are all possible contributions; the actual fabrication scale cannot be reconstructed confidently.
-- The smallest positive cured thickness recorded by the manual caliper is **50 µm**. This is a measurement limit in the present record, not a proven minimum reliably printable layer height.
+The ×500 Hitachi TM-1000 image `TM-1000_7176(x500)_edited.jpg` shows the two nominal 100 µm pillars:
 
-The revised machine-readable measurements appear in `data/SEM_measurements_preliminary.csv`.
+| Feature | CAD (µm) | SEM (µm) | Relative difference |
+|---|---:|---:|---:|
+| P1 horizontal | 100 | 85.558 | −14.4% |
+| P1 vertical in image | 100 | 72.410 | −27.6% |
+| P2 horizontal | 100 | 83.365 | −16.6% |
+| P2 vertical in image | 100 | 70.933 | −29.1% |
+
+The vertical SEM dimension is an in-plane span, **not** the printing Z height. Both nominally square pillars became smaller and more rounded.
+
+The ×40 image `TM-1000_7179(x40)_edited.jpg` shows ridges corresponding to the **400 µm** and **300 µm** groups, whose measured widths were **505.7 µm (+26.4%)** and **405.5 µm (+35.2%)** respectively. These wider ridges show the opposite trend from the small isolated pillars. The same image also contains annotated distances between ridges of 309.8, 173.1, 86.6 and 291.6 µm; since these were not assigned to specific nominal gaps, they are not used for dimensional error comparisons.
+
+The square holes and the rectangular slots were deformed and **were not analyzed quantitatively**. The recorded measurements do not establish a universal XY resolution for other geometries. Different feature shapes may respond differently to the optical exposure, polymerization and subsequent removal of resin, but no specific physical cause can be demonstrated from these observations alone.
+
+The corrected machine-readable values and differences are stored in `data/SEM_measurements_preliminary.csv`.
 
 ## SEM image calibration
 
@@ -36,4 +46,4 @@ Hitachi TM-1000 image metadata include magnifications ×40 and ×500 for these m
 
 ## Outstanding limitations
 
-The students supplied the original STL file and the laboratory supervisor performed the printing. The students did not record whether the supervisor changed the scale while preparing the print. The printer model, resin, illumination details and exposure settings remain unrecorded. The remaining bars and gaps require feature-by-feature CAD identification to establish a defensible XY resolution threshold. Numerical values from SEM image axes alone are not physical pillar Z-heights.
+The original STL was printed without resizing; there is no print scale uncertainty. The printer model, resin, illumination details and exposure settings remain undocumented. The printed structures were evaluated with SEM measurements only at selected locations, and no full set of XY test features was quantified. The minimum identifiable nominal pillar size was 100 µm, while 50 and 75 µm pillars were not identified. Holes and slots were distorted and excluded from quantitative analysis. The opposite dimensional trends for pillars and ridges require further experiments to determine their causes.
