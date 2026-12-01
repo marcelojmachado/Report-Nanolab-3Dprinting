@@ -73,31 +73,31 @@ Copy the image to the \texttt{figures/} directory.}}}}
 }]
 \thispagestyle{plain} % Avoid repeating the university name above the first-page logo.
 \section{Introduction}
-Vat photopolymerization builds 3D objects by selectively curing photosensitive resin. In digital light processing (DLP) stereolithography, a digital micromirror device projects an entire layer pattern at once, unlike laser scanning stereolithography \cite{vilnius2020mnft3,bagheri2019photopolymerization}. The reproduction of small structures depends on the projected pixel grid, imaging optics, resin absorption, exposure conditions and cleaning of printed structures \cite{vilnius2020mnft3,gong2015optical}.
+Vat photopolymerization creates 3D objects by curing selected areas of photosensitive resin. In digital light processing (DLP) stereolithography, a digital micromirror device projects a whole layer at once, unlike laser stereolithography, which scans the resin with a laser \cite{vilnius2020mnft3,bagheri2019photopolymerization}. How well small structures are printed depends on the projected pixel grid, optics, resin absorption, exposure conditions and cleaning \cite{vilnius2020mnft3,gong2015optical}.
 
 
-The objectives of this experiment, following the Vilnius University MNFT-3 laboratory assignment \cite{vilnius2020mnft3}, were to (i) assess the fidelity of periodic XY features, (ii) establish the relationship between curing depth and exposure time in the Z direction, and (iii) estimate exposure times necessary to produce selected curing depths. These measurements provide a practical basis for evaluating the printing conditions.
+Following the Vilnius University MNFT-3 laboratory assignment \cite{vilnius2020mnft3}, this experiment aimed to (i) check how well periodic XY features were printed, (ii) study how curing depth changes with exposure time in the Z direction, and (iii) estimate the exposure times needed for selected curing depths. These measurements help evaluate the printing conditions.
 
 \section{Theory}
 \subsection{DLP and laser stereolithography}
-In both techniques, a CAD model is divided into layers that are selectively cured in a photosensitive resin. In laser stereolithography, a focused laser spot scans the cross-section of each layer. In DLP, a digital micromirror device (DMD) directs light towards or away from the resin to form the projected layer pattern. Simultaneous exposure of the whole layer can reduce printing time compared with scanning. However, the projected pixel size and the imaging optics limit the lateral resolution of DLP, while the focused spot size is an important limit in laser stereolithography \cite{vilnius2020mnft3}.
+In both methods, the CAD model is divided into layers, and selected areas of resin are cured. In laser stereolithography, a focused laser spot scans each layer. In DLP, a digital micromirror device (DMD) directs light toward or away from the resin to project the layer pattern. Because DLP exposes a whole layer at once, it can be faster than scanning each layer. However, the lateral resolution of DLP is limited by the projected pixel size and optics, while the focused spot size is an important limit in laser stereolithography \cite{vilnius2020mnft3}.
 
 \subsection{XY feature fidelity}
-The nominal DLP projected pixel size does not alone determine the minimum printable feature size, because the effective optical intensity distribution and the photopolymerization threshold influence the cured edges. The laboratory guide \cite{vilnius2020mnft3} distinguishes features that preserve the intended geometry, remain identifiable but distorted, or are not resolved.
+The projected pixel size alone does not determine the smallest feature that can be printed with DLP. The light intensity pattern and the resin curing threshold also affect the edges of printed structures. The laboratory guide \cite{vilnius2020mnft3} separates the results into features that keep their intended shape, features that are still visible but distorted, and features that cannot be resolved.
 
 \subsection{Light penetration and working curve}
-With the Beer--Lambert law, the irradiance decreases with depth $z$ inside the resin:
+According to the Beer--Lambert law, the irradiance decreases with depth $z$ in the resin:
 \begin{equation}
 I(z)=I_0 e^{-\alpha z}=I_0e^{-z/h_a}, \qquad h_a=\alpha^{-1}.
 \label{eq:beer}
 \end{equation} 
-Here, $\alpha$ is the absorption coefficient and $h_a$ is the depth at which the irradiance decreases to $I_0/e$. Following the laboratory guide, the energy dose at depth $z$ is $D(z,t_p)=t_p I(z)$ for constant irradiation, where $t_p$ is the duration of one exposure. Curing requires a critical energy dose $D_c$. At the curing boundary $z_p$, $D(z_p,t_p)=D_c$. This gives the Jacobs working curve \cite{vilnius2020mnft3,jacobs1992fundamentals}:
+Here, $\alpha$ is the absorption coefficient, and $h_a$ is the depth where the irradiance falls to $I_0/e$. According to the laboratory guide, for constant irradiation the energy dose at depth $z$ is $D(z,t_p)=t_p I(z)$, where $t_p$ is the exposure time. The resin cures when the energy dose reaches a critical value $D_c$. At the curing boundary $z_p$, $D(z_p,t_p)=D_c$. This gives the Jacobs working curve \cite{vilnius2020mnft3,jacobs1992fundamentals}:
 \begin{equation}
 z_p=h_a\ln\left(\frac{I_0t_p}{D_c}\right)
 =h_a\ln\left(\frac{t_p}{T_c}\right), \qquad T_c=\frac{D_c}{I_0}.
 \label{eq:working}
 \end{equation}
-The critical exposure time $T_c$ is the time required to reach the curing threshold at the resin surface ($z_p=0$). At a fixed irradiance, the penetration depth and critical exposure time determine the exposure needed to cure a given thickness. The exponential absorption model used here assumes monochromatic light or an approximately constant absorption coefficient over the illumination spectrum \cite{vilnius2020mnft3}. Since the spectrum and resin type were not recorded, the fitted $h_a$ is treated as an effective penetration depth.
+The critical exposure time $T_c$ is the time needed to start curing at the resin surface ($z_p=0$). For a fixed irradiance, the penetration depth and critical exposure time determine how long the resin must be exposed to cure a given thickness. The exponential absorption model assumes light of a single wavelength or an absorption coefficient that stays nearly constant across the illumination spectrum \cite{vilnius2020mnft3}. Since the light spectrum and resin type were not recorded, the fitted $h_a$ is treated as an effective penetration depth.
 
 The linearized relation is
 \begin{equation}
@@ -110,11 +110,11 @@ The predicted time corresponding to target curing depth $z_{\mathrm{target}}$ is
 t_p=T_c\exp(z_{\mathrm{target}}/h_a).
 \label{eq:prediction}
 \end{equation}
-These relationships provide an estimate of the curing threshold and do not alone establish optimal mechanical strength or layer adhesion.
+These equations estimate the curing threshold, but they do not determine the best conditions for mechanical strength or layer adhesion.
 
 \section{Experimental Methods}
 \subsection{Printed structures}
-The original STL model has nominal dimensions of $10\times10\times1.5$~mm. Its features include square pillars, holes, slots and ridges with design widths of 50, 75, 100, 150, 200, 300 and 400~$\mu$m (Fig.~\ref{fig:stl}). The ridges are 2~mm long. Only one resolution test plate was fabricated. The students provided the STL file and the laboratory supervisor performed the printing. The original STL dimensions were used for fabrication without rescaling, so the CAD dimensions are the reference for comparison with SEM measurements. After printing, the sample was cleaned in an isopropyl alcohol bath to remove uncured resin. The printer model, resin type, illumination wavelength, projected pixel size, layer thickness and exposure settings were not recorded.
+The original STL model measures $10\times10\times1.5$~mm. It contains square pillars, holes, slots and ridges with designed widths of 50, 75, 100, 150, 200, 300 and 400~$\mu$m (Fig.~\ref{fig:stl}). The ridges are 2~mm long. Only one resolution test plate was printed. The students provided the STL file, and the laboratory supervisor carried out the printing. The model was printed at its original scale, so the CAD dimensions were used for comparison with the SEM measurements. After printing, the sample was cleaned in an isopropyl alcohol bath to remove uncured resin. The printer model, resin type, illumination wavelength, projected pixel size, layer thickness and exposure settings were not recorded.
 
 \begin{figure}[h!]
 \centering
@@ -124,19 +124,19 @@ The original STL model has nominal dimensions of $10\times10\times1.5$~mm. Its f
 \end{figure}
 
 \subsection{Measurement of the working curve}
-Following the procedure described in the MNFT-3 guide \cite{vilnius2020mnft3}, a droplet of liquid resin was placed on a thin microscope slide using a dropper and exposed for different times from 1 to 30~s. After exposure, uncured resin was removed using a bath of isopropyl alcohol. For each of the twenty measurements, the total thickness of the glass and cured resin was measured using a manual caliper. The curing depth was obtained by subtracting the also measured glass thickness of $d_{\mathrm{glass}}=0.025$~cm:
+Following the MNFT-3 guide \cite{vilnius2020mnft3}, a drop of liquid resin was placed on a thin microscope slide using a dropper and exposed for times between 1 and 30~s. After exposure, the uncured resin was removed in an isopropyl alcohol bath. For each of the twenty measurements, a manual caliper was used to measure the total thickness of the glass and cured resin. The curing depth was calculated by subtracting the measured glass thickness, $d_{\mathrm{glass}}=0.025$~cm:
 \begin{equation}
 z_p = d_{\mathrm{total}}-d_{\mathrm{glass}}.
 \label{eq:glass}
 \end{equation}
-The thickness values were recorded, and the smallest positive cured depth registered was 50~$\mu$m. At 1~s the manual caliper detected no cured thickness, so this point was excluded from the depth fit.
+The smallest positive cured depth recorded was 50~$\mu$m. At 1~s, the manual caliper did not detect any cured thickness, so this point was not included in the depth fit.
 
 \subsection{SEM imaging}
-Printed samples were imaged using a Hitachi TM-1000 scanning electron microscope. Image calibration was obtained from the microscope metadata, giving 0.36719~$\mu$m/pixel at 500$\times$ and 4.58984~$\mu$m/pixel at 40$\times$. The SEM dimensions were compared with the corresponding nominal widths in the original STL. The horizontal and vertical measurements of each pillar refer to directions within the SEM image plane, not the physical height along the printing Z axis.
+The printed samples were examined using a Hitachi TM-1000 scanning electron microscope. The microscope metadata were used to calibrate the images, giving 0.36719~$\mu$m/pixel at 500$\times$ and 4.58984~$\mu$m/pixel at 40$\times$. The measured sizes were compared with the corresponding nominal widths in the original STL. The horizontal and vertical pillar measurements refer to directions in the SEM image, not the physical pillar height along the printing Z axis.
 
 \section{Results and Discussion}
 \subsection{Measured curing depth versus exposure time}
-Figure~\ref{fig:rawcuring} shows all 20 corrected curing-depth measurements as a function of exposure time on a linear time axis. The fitted model is shown as a logarithmic curve over the range where resin was cured. Although the measured depth generally increases with exposure time, it decreases at some points, for example between 12 and 14~s and between 28 and 30~s. These variations may be related to the manual reading of the caliper and the limited precision of the thickness measurements. The pressure applied by the caliper may also compress the polymer and lead to an underestimate of its thickness, or in other hand, uncured resin that was not completely removed during cleaning may increase the measured thickness.
+Figure~\ref{fig:rawcuring} shows all 20 corrected measurements of curing depth versus exposure time, using a linear time axis. The fitted model is shown as a logarithmic curve over the times when the resin cured. The measured depth generally increased with exposure time, but it decreased at some points, such as between 12 and 14~s and between 28 and 30~s. These differences may come from reading the manual caliper and the limited precision of the thickness measurements. The pressure from the caliper may also compress the polymer and make the measured thickness smaller. On the other hand, uncured resin left after cleaning may make the thickness appear larger.
 
 % FIGURE 1 — conventional, non-linearized plot: directly uses corrected CSV.
 % Regenerate the fit with: python analysis/plot_working_curve.py
@@ -166,7 +166,7 @@ table[col sep=comma,x=exposure_s,y=resin_height_um]
 \end{figure}
 
 \subsection{Linearized working curve}
-Fitting the curing depths to Eq.~\eqref{eq:linear}, with the depth expressed in $\mu$m and exposure time in seconds, gives the following parameters. The fit gives $h_a=(146.1\pm 7.3)~\mu$m and $T_c=(1.75\pm 0.17)$~s, with $R^2=0.9592$. The uncertainty in $h_a$ is the standard error of the slope. The uncertainty in $T_c$ was obtained by propagating the fit uncertainties, including the covariance between the slope and intercept. Figure~\ref{fig:linearcuring} shows the fit of the linearized relation points. These statistical uncertainties do not include the uncertainty from the caliper or the time counter of the printer, neither is related with the sample compression or incomplete removal of uncured resin.
+The curing depths were fitted using Eq.~\eqref{eq:linear}, with depth in $\mu$m and exposure time in seconds. The fit gives $h_a=(146.1\pm 7.3)~\mu$m and $T_c=(1.75\pm 0.17)$~s, with $R^2=0.9592$. The uncertainty in $h_a$ is the standard error of the fitted slope. The uncertainty in $T_c$ was calculated from the fit uncertainties, including the covariance between the slope and intercept. Figure~\ref{fig:linearcuring} shows the data points and the fitted line. These statistical uncertainties do not include errors from the caliper or printer time counter, sample compression, or resin that may have remained after cleaning.
 
 % FIGURE 2 — linearized plot. CSV generated by the Python analysis script.
 \begin{figure}[h]
@@ -214,7 +214,7 @@ Target cured thickness ($\mu$m) & Exposure time (s)\\
 \end{tabular}
 \end{table}
 
-As requested by the laboratory assignment \cite{vilnius2020mnft3}, Table~\ref{tab:times} reports the exposure times calculated using Eq.~\eqref{eq:prediction}. These are estimates of the exposure times required for the desired curing depths, not independently verified optimal printing settings. The predicted depth of 25~$\mu$m is below the smallest positive measured thickness of 50~$\mu$m. The working curve characterizes exposure-dependent curing depth, which is relevant to axial resolution \cite{vilnius2020mnft3}. The 50~$\mu$m reading was the smallest positive thickness discerned with the manual caliper, not a demonstrated minimum reliable printing layer height.
+As requested by the laboratory assignment \cite{vilnius2020mnft3}, Table~\ref{tab:times} shows the exposure times calculated using Eq.~\eqref{eq:prediction}. These times are estimates for the selected curing depths, not optimal printing settings confirmed by experiments. The predicted depth of 25~$\mu$m is below the smallest positive measured thickness of 50~$\mu$m. The working curve shows how curing depth changes with exposure time, which is important for the Z resolution \cite{vilnius2020mnft3}. The 50~$\mu$m reading was the smallest positive thickness measured with the manual caliper, not a proven minimum reliable printing layer height.
 
 \subsection{XY resolution}
 
@@ -239,9 +239,9 @@ As requested by the laboratory assignment \cite{vilnius2020mnft3}, Table~\ref{ta
 \label{fig:semxy}
 \end{figure}
 
-Figure~\ref{fig:semxy}(a) provides an overview of the printed pillars and Fig.~\ref{fig:semxy}(b) shows the smallest distinguishable ones at 500$\times$. These are the features designed with 100~$\mu$m square footprints. The smaller 50 and 75~$\mu$m pillars could not be identified in the printed specimen. The projected footprint of pillar P1 (left) measured 85.558~$\mu$m horizontally and 72.410~$\mu$m vertically. Pillar P2 (right) measured 83.365 and 70.933~$\mu$m, respectively. Thus, the nominal 100~$\mu$m pillars are smaller than designed by 14.4 to 29.1\%, depending on the image direction. Their outlines also became rounded, indicating that the nominal square geometry was not preserved.
+Figure~\ref{fig:semxy}(a) shows an overview of the printed pillars, while Fig.~\ref{fig:semxy}(b) shows the smallest visible pillars at 500$\times$. These pillars were designed with 100~$\mu$m square bases. The smaller 50 and 75~$\mu$m pillars could not be identified in the printed sample. Pillar P1 (left) measured 85.558~$\mu$m horizontally and 72.410~$\mu$m vertically in the SEM image. Pillar P2 (right) measured 83.365 and 70.933~$\mu$m in the same directions. The pillars were therefore 14.4 to 29.1\% smaller than the nominal 100~$\mu$m size, depending on the direction measured. Their edges also became rounded, so the original square shapes were not preserved.
 
-In contrast, the two ridges identified in Fig.~\ref{fig:semxy}(c) correspond to the 400 and 300~$\mu$m groups in the STL. Their measured widths were 505.7 and 405.5~$\mu$m, exceeding the nominal widths by 26.4\% and 35.2\%, respectively. The SEM image also contains annotated ridge separations of 309.8, 173.1, 86.6 and 291.6~$\mu$m, but these were not used here to compare the nominal CAD gaps, but those are expected to have the same size of the group ridges. Table~\ref{tab:sem} compares the features identified in the STL and SEM.
+In contrast, the two bars in Fig.~\ref{fig:semxy}(c) correspond to the 400 and 300~$\mu$m groups in the STL. Their measured widths were 505.7 and 405.5~$\mu$m, which are 26.4\% and 35.2\% larger than the nominal widths, respectively. The SEM image also shows measured gaps between the bars of 309.8, 173.1, 86.6 and 291.6~$\mu$m. These gaps were not compared with the nominal CAD values here, although their expected widths are the same as those of the corresponding bar groups. Table~\ref{tab:sem} compares the features in the STL with the SEM measurements.
 
 \begin{table}[h]
 \centering
@@ -262,9 +262,9 @@ Ridge 300 & 300 & 405.5 & $+35.2$\\
 \end{tabular}
 \end{table}
 
-The opposite dimensional deviations, smaller isolated pillars and wider ridges, indicate that the printing fidelity depends on feature geometry. Effects associated with the spatial exposure distribution, resin curing and removal of uncured material may contribute, but the present observations do not isolate a particular cause. Since the STL was printed without a scale adjustment, a uniform change in print scale is not needed to explain these results. The smaller pillar groups (50 and 75~$\mu$m) were not identifiable. Square holes and slots were distorted and were not included in the quantitative resolution analysis.
+The pillars were smaller than designed, while the bars were wider. This suggests that printing accuracy depends on the shape of each feature. The light distribution, resin curing and removal of uncured resin may all affect the result, but the experiment does not show which factor caused these differences. Since the original STL was printed without resizing, a change in the overall printing scale is not needed to explain them. The 50 and 75~$\mu$m pillar groups could not be identified. The square holes and slots were distorted, so they were not included in the numerical analysis of XY resolution.
 
-The smallest \emph{nominal} pillars that could be distinguished were the 100~$\mu$m group, although their measured lateral spans were only 70.9--85.6~$\mu$m. Consequently, the smallest visible measured dimension should not be confused with the minimum nominal feature size reproduced by the printer. Neither the smaller pillars nor the square holes and slots were quantitatively characterized.
+The smallest \emph{nominal} pillars that could be identified belonged to the 100~$\mu$m group, even though their measured lateral sizes were only 70.9--85.6~$\mu$m. Therefore, the smallest measured size is not the same as the smallest nominal feature reproduced by the printer. The smaller pillars, square holes and slots were not measured quantitatively.
 
 \begin{figure}[h!]
 \centering
@@ -273,7 +273,7 @@ The smallest \emph{nominal} pillars that could be distinguished were the 100~$\m
 \label{fig:grooves}
 \end{figure}
 
-Figure~\ref{fig:grooves} illustrates an example of the distorted slots that were not resolved in the printing. The square holes also lost their intended geometry. These two groups were not measured quantitatively and are not used to establish the XY resolution limit.
+Figure~\ref{fig:grooves} shows an example of the slots that became distorted and could not be resolved during printing. The square holes also lost their intended shape. Neither group was measured quantitatively, so they were not used to determine the XY resolution limit.
 
 \subsection{Additional printed objects}
 
@@ -285,12 +285,12 @@ Figure~\ref{fig:grooves} illustrates an example of the distorted slots that were
 \label{fig:printedobjects}
 \end{figure}
 
-Two additional objects were printed to observe how the printer reproduces more complex 3D geometries. The first was a small model of \textit{Bowser}, a character from the \textit{Super Mario} games. The print was incomplete (Fig.~\ref{fig:printedobjects}(a)). This may be related to the complex geometry of the model and the limited spatial resolution or layer settings of the printer used for this specific object.
+Two more objects were printed to see how the printer handled more complex 3D shapes. The first was a small model of \textit{Bowser}, a character from the \textit{Super Mario} games. The print was incomplete (Fig.~\ref{fig:printedobjects}(a)). This may be related to the complex shape of the model, the printer resolution or the layer settings used for this object.
 
-The second object was a model of the Hubble Space Telescope. Unlike the Bowser model, the telescope was successfully printed (Fig.~\ref{fig:printedobjects}(b)). These two examples show that the quality of the printed object depends on its geometry as well as the printing conditions.
+The second object was a model of the Hubble Space Telescope. The telescope was printed successfully, unlike the Bowser model (Fig.~\ref{fig:printedobjects}(b)). These two examples show that printing quality depends on the shape of the object and the printing conditions.
 
 \section{Conclusions}
-The curing depth increased overall with exposure time and was reasonably described by the Jacobs model. The fit yielded an effective penetration depth of $(146.1\pm7.3)$~$\mu$m and a critical exposure time of $(1.75\pm0.17)$~s, with statistical fit uncertainties. The smallest positive cured thickness measured with the manual caliper was 50~$\mu$m, which does not establish the minimum printable layer thickness since it was possible to observe by eye the printed layer, just not possible to measure it with the caliper. Predicted exposure times were obtained for target depths between 25 and 150~$\mu$m. In the XY test, the smallest distinguishable nominal features were the 100~$\mu$m pillars. The 50 and 75~$\mu$m pillars could not be identified. The measured pillars were 14.4 to 29.1\% smaller than designed and became rounded. In contrast, the 300 and 400~$\mu$m ridges measured 405.5 and 505.7~$\mu$m, corresponding to increases of 35.2\% and 26.4\%, even if the original STL was printed without rescaling. These contrasting dimensional deviations suggest that the reproduction of a structure depends on its geometry, although their physical causes were not determined in this experiment. The square holes and slots were visibly distorted and not analyzed quantitatively. The Hubble Space Telescope model printed successfully, whereas the Bowser model was incomplete.
+The curing depth generally increased with exposure time, and the Jacobs model described the results reasonably well. The fit gave an effective penetration depth of $(146.1\pm7.3)$~$\mu$m and a critical exposure time of $(1.75\pm0.17)$~s, with statistical fit uncertainties. The smallest positive cured thickness measured with the manual caliper was 50~$\mu$m. Thinner printed layers could still be seen by eye, but they could not be measured with the caliper, so 50~$\mu$m is not a proven minimum printable layer thickness. Exposure times were predicted for target depths between 25 and 150~$\mu$m. In the XY test, the smallest identifiable nominal features were the 100~$\mu$m pillars. The 50 and 75~$\mu$m pillars could not be identified. The measured pillars were 14.4 to 29.1\% smaller than designed and had rounded outlines. In contrast, the 300 and 400~$\mu$m bars measured 405.5 and 505.7~$\mu$m, which are 35.2\% and 26.4\% larger than designed, even though the original STL was printed without resizing. These differences suggest that printing accuracy depends on the shape of the structures, but their physical causes were not determined in this experiment. The square holes and slots were visibly distorted and were not measured quantitatively. The Hubble Space Telescope model printed successfully, whereas the Bowser model was incomplete.
 
 \bibliographystyle{unsrt}
 \bibliography{references}
