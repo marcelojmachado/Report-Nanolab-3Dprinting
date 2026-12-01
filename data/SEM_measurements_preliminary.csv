@@ -1,8 +1,8 @@
 source_image,feature,dimension,nominal_cad_um,measured_um,origin,status
-TM-1000_7176(x500)_edited.jpg,P1,horizontal_image_plane,50,85.558,student_ImageJ,confirmed_CAD_identity_print_scale_100_percent
-TM-1000_7176(x500)_edited.jpg,P1,vertical_image_plane,50,72.410,student_ImageJ,confirmed_CAD_identity_print_scale_100_percent
-TM-1000_7176(x500)_edited.jpg,P2,horizontal_image_plane,50,83.365,student_ImageJ,confirmed_CAD_identity_print_scale_100_percent
-TM-1000_7176(x500)_edited.jpg,P2,vertical_image_plane,50,70.933,student_ImageJ,confirmed_CAD_identity_print_scale_100_percent
+TM-1000_7176(x500)_edited.jpg,P1,horizontal_image_plane,50,85.558,student_ImageJ,confirmed_CAD_identity_print_scale_unrecorded
+TM-1000_7176(x500)_edited.jpg,P1,vertical_image_plane,50,72.410,student_ImageJ,confirmed_CAD_identity_print_scale_unrecorded
+TM-1000_7176(x500)_edited.jpg,P2,horizontal_image_plane,50,83.365,student_ImageJ,confirmed_CAD_identity_print_scale_unrecorded
+TM-1000_7176(x500)_edited.jpg,P2,vertical_image_plane,50,70.933,student_ImageJ,confirmed_CAD_identity_print_scale_unrecorded
 TM-1000_7179(x40)_edited.jpg,Ridge_1,width,,505.7,student_annotated_SEM,provisional_boundary
 TM-1000_7179(x40)_edited.jpg,Ridge_2,width,,405.5,student_annotated_SEM,provisional_boundary
 TM-1000_7179(x40)_edited.jpg,Gap_G1,spacing,,309.8,student_annotated_SEM,provisional_boundary
