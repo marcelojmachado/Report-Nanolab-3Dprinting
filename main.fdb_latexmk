@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex main"] 1796118331.89636 "main.aux" "main.bbl" "main" 1796118333.16917 0
+["bibtex main"] 1796156160.97423 "main.aux" "main.bbl" "main" 1796157142.89546 0
   "./references.bib" 1795541252.66363 1871 df073188670f62097eb91b45afd44c73 ""
   "/usr/local/texlive/2026/texmf-dist/bibtex/bst/base/unsrt.bst" 1292289607 18030 1376b4b231b50c66211e47e42eda2875 ""
-  "main.aux" 1796118332.94436 6727 189a11d5e942d3a37ac975f92d09362f "pdflatex"
+  "main.aux" 1796157142.66432 6461 a29bcba17e06dc0596cdb61aa81fe525 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1796118332.0609 "/Users/marcelomachado/Documents/EUROPHOTONICS/Course/S3 (Vilnius)/Micro-Nano Structuring Technologies/Labs/Report/3Dprinting/Report-Nanolab-3Dprinting/main.tex" "main.pdf" "main" 1796118333.1694 0
-  "/Users/marcelomachado/Documents/EUROPHOTONICS/Course/S3 (Vilnius)/Micro-Nano Structuring Technologies/Labs/Report/3Dprinting/Report-Nanolab-3Dprinting/main.tex" 1796118330.55996 22438 2b81ca1e73cce4ed4e2bf856b0822724 ""
+["pdflatex"] 1796157141.73989 "/Users/marcelomachado/Documents/EUROPHOTONICS/Course/S3 (Vilnius)/Micro-Nano Structuring Technologies/Labs/Report/3Dprinting/Report-Nanolab-3Dprinting/main.tex" "main.pdf" "main" 1796157142.89556 0
+  "/Users/marcelomachado/Documents/EUROPHOTONICS/Course/S3 (Vilnius)/Micro-Nano Structuring Technologies/Labs/Report/3Dprinting/Report-Nanolab-3Dprinting/main.tex" 1796157141.60351 21038 89ac6f6bac65b62b1c3d37a86451847c ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc" 1254269338 2375 baa924870cfb487815765f9094cf3728 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc" 1202520719 3486 c7eadf5dcc57b3b2d11736679f6636ba ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc" 1202520719 2405 5dcf2c1b967ee25cc46c58cd52244aed ""
@@ -239,10 +239,10 @@
   "figures/fig2_resolution_test_layout.pdf" 1795772252 36822 8ad7d8b4d34563812732890a1c500981 ""
   "figures/hubble_telescope.jpeg" 1795614072.4556 230753 529e7c47a06d52b734f1d3643e934261 ""
   "figures/vu_logo_burgundy.png" 1795543117.76514 15661 66d9eec4ea743def856b2995d3241c30 ""
-  "main.aux" 1796118332.94436 6727 189a11d5e942d3a37ac975f92d09362f "pdflatex"
-  "main.bbl" 1796118332.05831 1081 718c367a4beb99e7f2383c305e3e58ab "bibtex main"
-  "main.out" 1796118332.94496 2485 5915a2cb894feeef1a7db946a7c1ffc1 "pdflatex"
-  "main.tex" 1796118330.55996 22438 2b81ca1e73cce4ed4e2bf856b0822724 ""
+  "main.aux" 1796157142.66432 6461 a29bcba17e06dc0596cdb61aa81fe525 "pdflatex"
+  "main.bbl" 1796156161.04748 1081 718c367a4beb99e7f2383c305e3e58ab "bibtex main"
+  "main.out" 1796157142.66484 2485 5915a2cb894feeef1a7db946a7c1ffc1 "pdflatex"
+  "main.tex" 1796157141.60351 21038 89ac6f6bac65b62b1c3d37a86451847c ""
   (generated)
   "main.aux"
   "main.log"
