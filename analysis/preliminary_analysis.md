@@ -19,10 +19,21 @@ Exploratory ordinary-least-squares fit of z[µm] vs ln(t[s]) using 19 positive-h
 
 The uploaded `resolution_test_XY.stl` is dimensioned 10 × 10 × 1.5 in its coordinate units (assumed mm, as is customary for the assignment). A slice shows arrays of rectangular bars and square elements with nominal lateral feature widths 0.050, 0.075, 0.100, 0.150, 0.200, 0.300 and 0.400 mm; these are nominal CAD dimensions, not yet verified by SEM.
 
-## SEM metadata
+## Revised SEM measurements (student annotations)
 
-Hitachi TM-1000 images include paired *.txt metadata for magnifications x40, x150, x200, and x500. PixelSize is interpreted tentatively as nm/pixel (consistent with the calibration marker), yielding 4.58984, 1.22396, 0.91797 and 0.36719 µm/pixel respectively. Confirm units/scale marker before final dimensional quantification. Use original unresized 1280x1040 JPGs.
+The 2026-12-01 image revisions supersede the earlier automatic boundary estimates in this analysis.
 
-## Pending
+- `TM-1000_7176(x500)_edited.jpg`: P1 projected XY dimensions = **85.558 µm horizontally** and **72.410 µm vertically**; P2 = **83.365 µm horizontally** and **70.933 µm vertically**. Vertical here is in the image plane, **not** the physical Z height of the pillars. The CAD squares have become rounded in the printed images.
+- `TM-1000_7179(x40)_edited.jpg`: two annotated ridge widths are **505.7** and **405.5 µm**. Four annotated gap distances are **309.8**, **173.1**, **86.6**, and **291.6 µm**. The minimum annotated gap is 86.6 µm; **a 50-µm gap was not confirmed**.
+- The nominal **50-µm square** is a plausible design assignment for the two smallest identified pillars; an expansion of the print is possible. **The actual printer-side rescaling factor was not recorded.** Do not compute percentage errors or treat that tentative nominal assignment as a fact.
+- The smallest positive cured thickness recorded by the manual caliper is **50 µm**. This is a measurement limit in the present record, not a proven minimum reliably printable layer height.
 
-Identify which SEM fields belong to the XY resolution specimen, measure corresponding nominal bar/square feature widths and gaps, and add representative SEM panels. Record the resin, printer and actual exposure/irradiance parameters before drafting the final quantitative conclusions.
+The revised machine-readable measurements appear in `data/SEM_measurements_preliminary.csv`.
+
+## SEM image calibration
+
+Hitachi TM-1000 image metadata include magnifications ×40 and ×500 for these measurements, corresponding to approximately 4.58984 µm/pixel and 0.36719 µm/pixel respectively. Edges in the ×40 images are blurred and any dimension should be considered approximate, even where annotations show decimals.
+
+## Outstanding limitations
+
+The actual printing scale, printer model, resin, illumination details and exposure settings are unrecorded. A full CAD-feature-to-SEM feature mapping is needed to establish a justified XY resolution threshold. Numerical values from SEM image axes alone are not physical pillar Z-heights.
