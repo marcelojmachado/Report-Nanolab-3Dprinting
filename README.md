@@ -1,6 +1,6 @@
 # MNFT-3 — DLP 3D Printing Laboratory Report
 
-The project contains a preliminary **two-column** LaTeX scientific report in `main.tex`. The first page has a **full-width Vilnius University header with emblem, title, and abstract**. Later sections use two columns, with the SEM images arranged together as a legible, full-width figure. The document includes the objective, short theoretical background, measured curing-depth analysis, experimental and linearized graphs, residuals, target-depth exposure table, and provisional SEM measurements.
+The project contains a preliminary **two-column** LaTeX scientific report in `main.tex`. The first page has a **full-width Vilnius University header with emblem, title, and abstract**. Later sections use two columns, with the SEM images arranged together as a legible, full-width figure. The document includes the objective, short theoretical background, measured curing-depth analysis, experimental and linearized graphs, target-depth exposure table, revised user-annotated SEM measurements.
 
 ## References
 The bibliography in `references.bib` cites peer-reviewed articles, Jacobs' stereolithography paper, and the primary Vilnius University lab guide:
@@ -13,10 +13,10 @@ The first-page header uses `figures/vu_logo_burgundy.png`, a ready-to-use burgun
 ## Data and figures
 - `data/working_curve_corrected.csv`: twenty times and thicknesses (glass already subtracted in the corrected-height column).
 - `data/working_curve_fit.csv`: fit values and residuals for LaTeX figures.
-- `data/SEM_measurements_preliminary.csv`: preliminary projected SEM measurements (not yet matched to CAD).
+- `data/SEM_measurements_preliminary.csv`: updated user-measured pillar X/Y spans and annotated ridge/gap dimensions; CAD-to-SEM identification remains tentative.
 - `analysis/plot_working_curve.py`: regenerates the conventional curing-depth versus time graph, linearized graph, residuals, and fit CSV.
-- `figures/xy_resolution_3d_perspective.png`: perspective rendering of the actual uploaded `resolution_test_XY.stl` mesh; **the only CAD/design figure** in `main.tex`, spanning two columns. The earlier `figures/stl_sections.png` is retained in the repository but no longer used in the report.
-- `figures/SEM_7176_annotated.png` and `figures/SEM_7179_annotated.png`: still to be uploaded; placeholders remain until they are available.
+- `figures/fig2_resolution_test_layout.pdf`: current nominal STL top-view figure in `main.tex`, placed in one column (preserving the user's revised layout). Other perspective and section images remain in the repository but are not used in the current manuscript.
+- `figures/TM-1000_7176(x500)_edited.jpg` and `figures/TM-1000_7179(x40)_edited.jpg`: student-annotated SEM images with the revised measurements, already included in `main.tex`; additional figures show the SEM overview, failed slot and printed objects.
 
 To regenerate analysis:
 
@@ -36,6 +36,6 @@ pdflatex main.tex
 
 ## Outstanding experimental details
 
-Confirm the printer model, resin, illumination wavelength, projected pixel dimensions, exposure conditions and sample preparation. Assign the SEM images to specific features in the original STL and verify edge positions using ImageJ. Add photographs and parameters for the additional printed object.
+Confirm the printer model, resin, illumination wavelength, projected pixel dimensions, exposure conditions and sample preparation. Confirm the actual printer-side scale factor, assign the SEM features to specific CAD feature sizes, and obtain the missing printer/resin parameters. The figures for the two additional printed objects are already included.
 
-The fit parameters **h_a ≈ 146 µm**, **T_c ≈ 1.75 s**, **R² ≈ 0.959** are provisional. Height measurements were recorded in 50-µm increments; predicted exposure times are curing-threshold estimates, not independently validated print settings. The exact Optica/Optics Express template will replace the temporary standard article class once available.
+The working-curve fit gives **h_a ≈ 146 µm**, **T_c ≈ 1.75 s**, **R² ≈ 0.959**. The smallest positive depth registered with the manual caliper was **50 µm**; this is not a proven minimum printable layer height. Revised SEM pillar spans are **70.933–85.558 µm**, the narrowest annotated ridge gap is **86.6 µm**, and no 50-µm gap was verified. The printed CAD scaling is not recorded, so nominal dimensional errors cannot be assigned reliably. The exact Optica/Optics Express template may replace the temporary standard article class in a later version.
