@@ -132,7 +132,7 @@ z_p = d_{\mathrm{total}}-d_{\mathrm{glass}}.
 The smallest positive cured depth recorded was 50~$\mu$m. At 1~s, the manual caliper did not detect any cured thickness, so this point was not included in the depth fit.
 
 \subsection{SEM imaging}
-The printed samples were examined using a Hitachi TM-1000 scanning electron microscope. The microscope metadata were used to calibrate the images, giving 0.36719~$\mu$m/pixel at 500$\times$ and 4.58984~$\mu$m/pixel at 40$\times$. The measured sizes were compared with the corresponding nominal widths in the original STL. The horizontal and vertical pillar measurements refer to directions in the SEM image, not the physical pillar height along the printing Z axis.
+The printed samples were examined using a Hitachi TM-1000 scanning electron microscope. The microscope metadata were used to calibrate the images, giving 0.36719~$\mu$m/pixel at 500$\times$ and 4.58984~$\mu$m/pixel at 40$\times$. The measured sizes were compared with the corresponding nominal widths in the original STL. The horizontal and vertical pillar measurements refer to directions $xy$ in the SEM image, not the physical pillar height along the printing Z axis.
 
 \section{Results and Discussion}
 \subsection{Measured curing depth versus exposure time}
@@ -218,6 +218,8 @@ As requested by the laboratory assignment \cite{vilnius2020mnft3}, Table~\ref{ta
 
 \subsection{XY resolution}
 
+Figure~\ref{fig:semxy}(a) shows an overview of the printed pillars, while Fig.~\ref{fig:semxy}(b) shows the smallest visible pillars at 500$\times$. These pillars were designed with 100~$\mu$m square bases. The smaller 50 and 75~$\mu$m pillars could not be identified in the printed sample. Pillar P1 (left) measured 85.558~$\mu$m horizontally and 72.410~$\mu$m vertically in the SEM image. Pillar P2 (right) measured 83.365 and 70.933~$\mu$m in the same directions. The pillars were therefore 14.4 to 29.1\% smaller than the nominal 100~$\mu$m size, depending on the direction measured. Their edges also became rounded, so the original square shapes were not preserved.
+
 \newcommand{\sempanel}[2]{%
 \IfFileExists{figures/#1}{%
 \begin{overpic}[width=.94\columnwidth]{figures/#1}
@@ -239,13 +241,11 @@ As requested by the laboratory assignment \cite{vilnius2020mnft3}, Table~\ref{ta
 \label{fig:semxy}
 \end{figure}
 
-Figure~\ref{fig:semxy}(a) shows an overview of the printed pillars, while Fig.~\ref{fig:semxy}(b) shows the smallest visible pillars at 500$\times$. These pillars were designed with 100~$\mu$m square bases. The smaller 50 and 75~$\mu$m pillars could not be identified in the printed sample. Pillar P1 (left) measured 85.558~$\mu$m horizontally and 72.410~$\mu$m vertically in the SEM image. Pillar P2 (right) measured 83.365 and 70.933~$\mu$m in the same directions. The pillars were therefore 14.4 to 29.1\% smaller than the nominal 100~$\mu$m size, depending on the direction measured. Their edges also became rounded, so the original square shapes were not preserved.
-
-In contrast, the two bars in Fig.~\ref{fig:semxy}(c) correspond to the 400 and 300~$\mu$m groups in the STL. Their measured widths were 505.7 and 405.5~$\mu$m, which are 26.4\% and 35.2\% larger than the nominal widths, respectively. The SEM image also shows measured gaps between the bars of 309.8, 173.1, 86.6 and 291.6~$\mu$m. These gaps were not compared with the nominal CAD values here, although their expected widths are the same as those of the corresponding bar groups. Table~\ref{tab:sem} compares the features in the STL with the SEM measurements.
+In contrast, the two bars in Fig.~\ref{fig:semxy}(c) correspond to the 400 and 300~$\mu$m groups in the STL. Their measured widths were 505.7 and 405.5~$\mu$m, which are 26.4\% and 35.2\% larger than the nominal widths, respectively. The SEM image also shows measured gaps between the bars of 309.8, 173.1, 86.6 and 291.6~$\mu$m. These gaps were not compared with the nominal CAD values here, although their expected widths should be the same as those of the corresponding bar groups. Table~\ref{tab:sem} compares the features in the STL with the SEM measurements.
 
 \begin{table}[h]
 \centering
-\caption{XY dimensions measured from the annotated SEM images and compared with the corresponding nominal STL geometry. Deviations are calculated as $100(d_{\mathrm{SEM}}-d_{\mathrm{CAD}})/d_{\mathrm{CAD}}$. Pillar dimensions are lateral spans in the SEM image plane.}
+\caption{XY dimensions measured from the annotated SEM images and compared with the corresponding nominal STL geometry. Deviations are calculated as $100(d_{\mathrm{SEM}}-d_{\mathrm{CAD}})/d_{\mathrm{CAD}}$.}
 \label{tab:sem}
 \setlength{\tabcolsep}{5pt}
 \begin{tabular}{@{}lrrr@{}}
@@ -262,7 +262,7 @@ Ridge 300 & 300 & 405.5 & $+35.2$\\
 \end{tabular}
 \end{table}
 
-The pillars were smaller than designed, while the bars were wider. This suggests that printing accuracy depends on the shape of each feature. The light distribution, resin curing and removal of uncured resin may all affect the result, but the experiment does not show which factor caused these differences. Since the original STL was printed without resizing, a change in the overall printing scale is not needed to explain them. The 50 and 75~$\mu$m pillar groups could not be identified. The square holes and slots were distorted, so they were not included in the numerical analysis of XY resolution.
+The pillars were smaller than designed, while the bars were wider. This suggests that printing accuracy depends on the shape of each feature. The light distribution, resin curing and removal of uncured resin may all affect the result, but the experiment does not show which factor caused these differences. Since the original STL was printed without resizing, a change in the overall printing scale does not explain the difference. The 50 and 75~$\mu$m pillar groups could not be identified. The square holes and slots were distorted, so they were not included in the numerical analysis of XY resolution.
 
 The smallest nominal pillars that could be identified belonged to the 100~$\mu$m group, even though their measured lateral sizes were only 70.9--85.6~$\mu$m. Therefore, the smallest measured size is not the same as the smallest nominal feature reproduced by the printer. The smaller pillars, square holes and slots were not measured quantitatively.
 
@@ -287,10 +287,10 @@ Figure~\ref{fig:grooves} shows an example of the slots that became distorted and
 
 Two more objects were printed to see how the printer handled more complex 3D shapes. The first was a small model of \textit{Bowser}, a character from the \textit{Super Mario} games. The print was incomplete (Fig.~\ref{fig:printedobjects}(a)). This may be related to the complex shape of the model, the printer resolution or the layer settings used for this object.
 
-The second object was a model of the Hubble Space Telescope. The telescope was printed successfully, unlike the Bowser model (Fig.~\ref{fig:printedobjects}(b)). These two examples show that printing quality depends on the shape of the object and the printing conditions.
+The second object was a model of the Hubble Space Telescope. The telescope was printed successfully, unlike the \textit{Bowser} model (Fig.~\ref{fig:printedobjects}(b)). These two examples show that printing quality depends on the shape of the object and the printing conditions.
 
 \section{Conclusions}
-The curing depth generally increased with exposure time, and the Jacobs model described the results reasonably well. The fit gave an effective penetration depth of $(146.1\pm7.3)$~$\mu$m and a critical exposure time of $(1.75\pm0.17)$~s, with statistical fit uncertainties. The smallest positive cured thickness measured with the manual caliper was 50~$\mu$m. Thinner printed layers could still be seen by eye, but they could not be measured with the caliper, so 50~$\mu$m is not a proven minimum printable layer thickness. Exposure times were predicted for target depths between 25 and 150~$\mu$m. In the XY test, the smallest identifiable nominal features were the 100~$\mu$m pillars. The 50 and 75~$\mu$m pillars could not be identified. The measured pillars were 14.4 to 29.1\% smaller than designed and had rounded outlines. In contrast, the 300 and 400~$\mu$m bars measured 405.5 and 505.7~$\mu$m, which are 35.2\% and 26.4\% larger than designed, even though the original STL was printed without resizing. These differences suggest that printing accuracy depends on the shape of the structures, but their physical causes were not determined in this experiment. The square holes and slots were visibly distorted and were not measured quantitatively. The Hubble Space Telescope model printed successfully, whereas the Bowser model was incomplete.
+The curing depth generally increased with exposure time, and the Jacobs model described the results reasonably well. The fit gave an effective penetration depth of $(146.1\pm7.3)$~$\mu$m and a critical exposure time of $(1.75\pm0.17)$~s, with statistical fit uncertainties. The smallest positive cured thickness measured with the manual caliper was 50~$\mu$m. Thinner printed layers could still be seen by eye, but they could not be measured with the caliper, so 50~$\mu$m is not a proven minimum printable layer thickness. Exposure times were predicted for target depths between 25 and 150~$\mu$m. In the XY test, the smallest identifiable nominal features were the 100~$\mu$m pillars. The 50 and 75~$\mu$m pillars could not be identified. The measured pillars were 14.4 to 29.1\% smaller than designed and had rounded outlines. In contrast, the 300 and 400~$\mu$m bars measured 405.5 and 505.7~$\mu$m, which are 35.2\% and 26.4\% larger than designed, even though the original STL was printed without resizing. These differences suggest that printing accuracy depends on the shape of the structures, but their physical causes were not determined in this experiment. The square holes and slots were visibly distorted and were not measured quantitatively. The Hubble Space Telescope model printed successfully, whereas the \textit{Bowser} model was incomplete.
 
 \bibliographystyle{unsrt}
 \bibliography{references}
